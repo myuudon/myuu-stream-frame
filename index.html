@@ -1,35 +1,48 @@
 <!doctype html>
 <html lang="en">
-<head> 
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StreamFrame SVG Studio — Transparent Stream Border Generator</title>
+  <title>This is a ~Stream Frame~ — Transparent Stream Border Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1117;
-      --surface: #171a23;
-      --surface-2: #1f2430;
-      --border: #2c3344;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --brand: #6366f1;
-      --brand-hover: #4f46e5;
-      --brand-ink: #ffffff;
-      --accent: #a855f7;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --bg: #fff4f3;
+      --surface: #fefbf7;
+      --surface-2: #ffcdc94d;
+      --surface-2-hover: #ffcdc975;
+      --border: #bc8984;
+      --border-light: #e8c4c1;
+      --ink: #704a44;
+      --text: #c96353;
+      --muted: #b32813;
+      --brand: #ffa5a5;
+      --brand-hover: #ffbebe;
+      --brand-border: #f79494;
+      --brand-ink: #522722;
+      --accent: #eb6383;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(112, 74, 68, 0.12);
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
       --space-4: 16px;
       --space-6: 24px;
       --space-8: 32px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif;
+      --font-header: 'Chewy', system-ui, cursive;
+      --mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
     body {
       margin: 0;
@@ -44,6 +57,7 @@
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(112, 74, 68, 0.08);
       position: sticky;
       top: 0;
       z-index: 30;
@@ -67,10 +81,11 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--brand), var(--accent));
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff7b91, #ffa5a5);
+      box-shadow: 0 2px 8px rgba(255, 165, 165, 0.5);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -78,9 +93,31 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 18px;
+      font-family: var(--font-header);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: #704a44;
+      line-height: 1.1;
+    }
+
+    .brand h1 sup {
+      font-size: 0.45em;
+      color: #ff5689;
+      margin-left: 4px;
+    }
+
+    .brand-version {
+      font-size: 0.75rem;
+      font-family: var(--font);
       font-weight: 700;
-      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #ff7b91, #ffa5a5);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .brand p {
@@ -91,7 +128,7 @@
 
     .nav-tabs {
       display: flex;
-      background: var(--bg);
+      background: #fff9f8;
       padding: 4px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -101,21 +138,22 @@
     .tab-btn {
       font: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 7px 14px;
       border-radius: 7px;
       border: none;
+      border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: all 0.2s ease;
     }
 
-    .tab-btn:hover { color: var(--ink); }
+    .tab-btn:hover { color: var(--brand-ink); background: rgba(255, 165, 165, 0.1); }
     .tab-btn.active {
-      background: var(--surface-2);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      background: rgba(255, 165, 165, 0.22);
+      color: var(--brand-ink);
+      border-bottom-color: var(--accent);
     }
 
     .header-actions {
@@ -129,15 +167,15 @@
     .btn {
       font: inherit;
       font-size: 13px;
-      font-weight: 600;
-      padding: 9px 14px;
+      font-weight: 700;
+      padding: 9px 15px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn:active { transform: translateY(1px); }
@@ -149,15 +187,23 @@
     .btn-primary {
       background: var(--brand);
       color: var(--brand-ink);
+      border-color: var(--brand-border);
     }
-    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 165, 165, 0.45);
+    }
 
     .btn-secondary {
       background: var(--surface-2);
-      color: var(--ink);
+      color: var(--text);
       border-color: var(--border);
     }
-    .btn-secondary:hover { border-color: #475569; background: #262c3a; }
+    .btn-secondary:hover {
+      background: var(--surface-2-hover);
+      transform: translateY(-1px);
+    }
 
     /* Main Container */
     .container {
@@ -214,12 +260,12 @@
 
     .badge {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text);
     }
 
     .bg-switcher {
@@ -227,37 +273,39 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
     }
 
     .bg-dot {
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: 50%;
       border: 2px solid var(--border);
       cursor: pointer;
       padding: 0;
+      transition: transform 0.15s;
     }
 
-    .bg-dot.active { border-color: var(--brand); }
+    .bg-dot:hover { transform: scale(1.1); }
+    .bg-dot.active { border-color: var(--accent); box-shadow: 0 0 6px rgba(235, 99, 131, 0.7); }
     .bg-dot.checker {
       background-image:
-        linear-gradient(45deg, #2a2f3d 25%, transparent 25%),
-        linear-gradient(-45deg, #2a2f3d 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #2a2f3d 75%),
-        linear-gradient(-45deg, transparent 75%, #2a2f3d 75%);
+        linear-gradient(45deg, #e8c4c1 25%, transparent 25%),
+        linear-gradient(-45deg, #e8c4c1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e8c4c1 75%),
+        linear-gradient(-45deg, transparent 75%, #e8c4c1 75%);
       background-size: 10px 10px;
       background-position: 0 0, 0 5px, 5px -5px, -5px 0;
-      background-color: #1c202b;
+      background-color: #fff4f3;
     }
-    .bg-dot.dark { background: #090b10; }
-    .bg-dot.light { background: #e2e8f0; }
+    .bg-dot.dark { background: #0c0d0f; }
     .bg-dot.chroma { background: #00b140; }
 
     .preview-viewport {
       width: 100%;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -270,16 +318,15 @@
 
     .preview-viewport.bg-checker {
       background-image:
-        linear-gradient(45deg, #222733 25%, transparent 25%),
-        linear-gradient(-45deg, #222733 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #222733 75%),
-        linear-gradient(-45deg, transparent 75%, #222733 75%);
+        linear-gradient(45deg, #f3d7d5 25%, transparent 25%),
+        linear-gradient(-45deg, #f3d7d5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3d7d5 75%),
+        linear-gradient(-45deg, transparent 75%, #f3d7d5 75%);
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-      background-color: #161a23;
+      background-color: #fff9f8;
     }
-    .preview-viewport.bg-dark { background: #090b10; }
-    .preview-viewport.bg-light { background: #e2e8f0; }
+    .preview-viewport.bg-dark { background: #0c0d0f; }
     .preview-viewport.bg-chroma { background: #00b140; }
 
     .preview-frame-wrap {
@@ -297,26 +344,34 @@
       width: auto;
       height: auto;
       display: block;
-      outline: 1px dashed rgba(148, 163, 184, 0.28);
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+      outline: 1px dashed rgba(188, 137, 132, 0.45);
+      filter: drop-shadow(0 6px 18px rgba(112, 74, 68, 0.22));
     }
 
     .transparent-hint {
       position: absolute;
       pointer-events: none;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: rgba(148, 163, 184, 0.55);
-      border: 1px dashed rgba(148, 163, 184, 0.35);
+      color: rgba(112, 74, 68, 0.55);
+      border: 1px dashed rgba(188, 137, 132, 0.55);
       padding: 6px 14px;
-      border-radius: 6px;
+      border-radius: 8px;
+      background: rgba(254, 251, 247, 0.45);
     }
 
-    .bg-light .transparent-hint {
-      color: rgba(51, 65, 85, 0.55);
-      border-color: rgba(51, 65, 85, 0.35);
+    .bg-dark .transparent-hint {
+      color: rgba(255, 244, 243, 0.55);
+      border-color: rgba(255, 244, 243, 0.35);
+      background: transparent;
+    }
+
+    .bg-chroma .transparent-hint {
+      color: rgba(255, 255, 255, 0.75);
+      border-color: rgba(255, 255, 255, 0.45);
+      background: transparent;
     }
 
     /* Quick Inspiration Presets */
@@ -335,7 +390,7 @@
     .presets-header h2 {
       margin: 0;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
     }
 
@@ -354,13 +409,13 @@
       cursor: pointer;
       color: var(--ink);
       font: inherit;
-      transition: border-color 0.15s, background 0.15s;
+      transition: all 0.2s ease;
     }
 
-    .preset-chip:hover { border-color: var(--brand); background: #242938; }
-    .preset-chip.active { border-color: var(--brand); background: rgba(99, 102, 241, 0.14); }
-    .preset-chip strong { display: block; font-size: 13px; }
-    .preset-chip span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .preset-chip:hover { border-color: var(--accent); background: var(--surface-2-hover); transform: translateY(-1px); }
+    .preset-chip.active { border-color: var(--accent); background: rgba(255, 165, 165, 0.35); box-shadow: 0 2px 8px rgba(235, 99, 131, 0.18); }
+    .preset-chip strong { display: block; font-size: 13px; color: var(--brand-ink); }
+    .preset-chip span { display: block; font-size: 11px; color: var(--text); margin-top: 2px; }
 
     /* Controls Sidebar */
     .controls-card {
@@ -384,8 +439,8 @@
 
     label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--text);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -393,8 +448,8 @@
 
     label span.val {
       font-family: var(--mono);
-      color: var(--ink);
-      font-weight: 500;
+      color: var(--muted);
+      font-weight: 700;
     }
 
     select, input[type="range"] {
@@ -404,16 +459,25 @@
     select {
       font: inherit;
       font-size: 13px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
       background: var(--bg);
       color: var(--ink);
       border: 1px solid var(--border);
       cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(255, 165, 165, 0.25);
     }
 
     input[type="range"] {
-      accent-color: var(--brand);
+      accent-color: var(--accent);
+      background: var(--border-light);
+      height: 6px;
+      border-radius: 3px;
       cursor: pointer;
     }
 
@@ -435,7 +499,8 @@
 
     .color-box span {
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--text);
     }
 
     .color-box input[type="color"] {
@@ -456,8 +521,9 @@
     .swatch-btn {
       font: inherit;
       font-size: 11px;
+      font-weight: 700;
       padding: 4px 8px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
@@ -465,18 +531,20 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      transition: all 0.15s;
     }
-    .swatch-btn:hover { border-color: var(--brand); }
+    .swatch-btn:hover { border-color: var(--accent); background: var(--surface-2); }
     .swatch-preview {
       width: 10px;
       height: 10px;
       border-radius: 50%;
+      border: 1px solid rgba(112, 74, 68, 0.25);
       display: inline-block;
     }
 
     .divider {
       height: 1px;
-      background: var(--border);
+      background: var(--border-light);
       margin: var(--space-1) 0;
     }
 
@@ -488,6 +556,13 @@
       justify-content: space-between;
       gap: var(--space-4);
       margin-bottom: var(--space-6);
+    }
+
+    .matrix-header h2 {
+      font-family: var(--font-header);
+      font-weight: 400;
+      font-size: 24px !important;
+      color: var(--ink);
     }
 
     .matrix-filters {
@@ -511,15 +586,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(112, 74, 68, 0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.15s, transform 0.15s;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
 
     .combo-card:hover {
-      border-color: var(--brand);
+      border-color: var(--accent);
       transform: translateY(-2px);
+      box-shadow: var(--shadow);
     }
 
     .combo-thumb {
@@ -529,13 +606,13 @@
       align-items: center;
       justify-content: center;
       background-image:
-        linear-gradient(45deg, #222733 25%, transparent 25%),
-        linear-gradient(-45deg, #222733 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #222733 75%),
-        linear-gradient(-45deg, transparent 75%, #222733 75%);
+        linear-gradient(45deg, #f3d7d5 25%, transparent 25%),
+        linear-gradient(-45deg, #f3d7d5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3d7d5 75%),
+        linear-gradient(-45deg, transparent 75%, #f3d7d5 75%);
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-      background-color: #161a23;
+      background-color: #fff9f8;
       border-bottom: 1px solid var(--border);
     }
 
@@ -554,13 +631,14 @@
 
     .combo-title {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--brand-ink);
       margin: 0;
     }
 
     .combo-tags {
       font-size: 11px;
-      color: var(--muted);
+      color: var(--text);
     }
 
     .combo-actions {
@@ -586,11 +664,11 @@
 
     .sandbox-note {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 8px 12px;
+      padding: 10px 14px;
     }
   </style>
 </head>
@@ -605,14 +683,15 @@
           </svg>
         </div>
         <div>
-          <h1>StreamFrame SVG Studio</h1>
+          <h1>This is a ~Stream Frame~<sup>from myuu</sup></h1>
           <p>Transparent OBS / Stream Edge &amp; Border Generator</p>
         </div>
+        <span class="brand-version">Ver 1.1</span>
       </div>
 
       <nav class="nav-tabs" aria-label="Workspace views">
         <button type="button" class="tab-btn active" data-view="studio">Studio Builder</button>
-        <button type="button" class="tab-btn" data-view="matrix">All Combinations (<span id="combo-count">2560</span>)</button>
+        <button type="button" class="tab-btn" data-view="matrix">All Combinations (<span id="combo-count">9600</span>)</button>
       </nav>
 
       <div class="header-actions">
@@ -636,7 +715,6 @@
             <span>Backdrop:</span>
             <button type="button" class="bg-dot checker active" data-bg="checker" title="Transparent Checkerboard"></button>
             <button type="button" class="bg-dot dark" data-bg="dark" title="Dark Stream"></button>
-            <button type="button" class="bg-dot light" data-bg="light" title="Light Stream"></button>
             <button type="button" class="bg-dot chroma" data-bg="chroma" title="Chroma Green"></button>
           </div>
         </div>
@@ -746,7 +824,7 @@
         <div>
           <h2 style="margin: 0 0 4px 0; font-size: 20px;">All SVG Frame Combinations</h2>
           <p style="margin: 0; font-size: 13px; color: var(--muted);">
-            Every combination of Frame Structure × Edge Pattern × Corner Accent (<span id="matrix-match-count">2560</span> matching designs)
+            Every combination of Frame Structure × Edge Pattern × Corner Accent (<span id="matrix-match-count">9600</span> matching designs)
           </p>
         </div>
         <div class="matrix-filters">
@@ -786,7 +864,21 @@
       { id: 'neon', name: 'Minimal Rounded Glow' },
       { id: 'ribbon', name: 'Layered Ribbon Banner' },
       { id: 'chamfer', name: 'Sci-Fi Chamfered HUD' },
-      { id: 'cloud', name: 'Fluffy Cloud Border' }
+      { id: 'cloud', name: 'Fluffy Cloud Border' },
+      { id: 'arch', name: 'Gothic Cathedral Arch' },
+      { id: 'stitched', name: 'Cozy Quilt Stitched' },
+      { id: 'zigzag', name: 'Sawtooth Zigzag Edge' },
+      { id: 'split_bars', name: 'Top & Bottom Stream Bars' },
+      { id: 'side_bars', name: 'Left & Right Side Bars' },
+      { id: 'side_scallop', name: 'Left & Right Scalloped Lace' },
+      { id: 'side_wave', name: 'Left & Right Flowing Waves' },
+      { id: 'side_chamfer', name: 'Left & Right Sci-Fi HUD' },
+      { id: 'side_curtain', name: 'Left & Right Draped Curtains' },
+      { id: 'side_neon', name: 'Left & Right Neon Rails' },
+      { id: 'side_pixel', name: 'Left & Right Pixel Pillars' },
+      { id: 'side_zigzag', name: 'Left & Right Sawtooth Edge' },
+      { id: 'side_cloud', name: 'Left & Right Fluffy Clouds' },
+      { id: 'side_double', name: 'Left & Right Double Filigree' }
     ];
 
     const PATTERNS = [
@@ -805,7 +897,11 @@
       { id: 'circuit', name: 'Cyber Circuit Traces' },
       { id: 'pearls', name: 'Pearl Bead Trim' },
       { id: 'lattice', name: 'Diamond Lattice' },
-      { id: 'bamboo', name: 'Zen Bamboo Segments' }
+      { id: 'bamboo', name: 'Zen Bamboo Segments' },
+      { id: 'confetti', name: 'Party Confetti & Sprinkles' },
+      { id: 'scales', name: 'Mermaid / Dragon Scales' },
+      { id: 'music_notes', name: 'Floating Music Notes' },
+      { id: 'sparkles_grid', name: 'Micro Sparkle Grid' }
     ];
 
     const CORNERS = [
@@ -824,7 +920,11 @@
       { id: 'crowns', name: 'Royal Corner Crowns' },
       { id: 'hearts', name: 'Heart & Swirl Clusters' },
       { id: 'shells', name: 'Seashells & Pearls' },
-      { id: 'claws', name: 'Mecha / Arcade Claws' }
+      { id: 'claws', name: 'Mecha / Arcade Claws' },
+      { id: 'cherries', name: 'Sweet Cherries & Leaves' },
+      { id: 'feathers', name: 'Angelic Wing Plumes' },
+      { id: 'gems', name: 'Faceted Gem Clusters' },
+      { id: 'paws', name: 'Cute Paw Prints' }
     ];
 
     const EMBLEMS = [
@@ -841,7 +941,11 @@
       { id: 'sword', name: 'Crossed Blades & Shield' },
       { id: 'music', name: 'Music Note & Waves' },
       { id: 'gamepad', name: 'Retro Controller Badge' },
-      { id: 'sunburst', name: 'Celestial Sunburst' }
+      { id: 'sunburst', name: 'Celestial Sunburst' },
+      { id: 'halo', name: 'Angelic Halo & Wings' },
+      { id: 'paw_crest', name: 'Cozy Paw Crest' },
+      { id: 'star_badge', name: 'Shooting Star Badge' },
+      { id: 'lotus', name: 'Zen Lotus Blossom' }
     ];
 
     const PALETTES = [
@@ -1066,6 +1170,35 @@
             <rect x="28" y="9" width="22" height="10" rx="2" fill="${c2}" stroke="${c3}" stroke-width="1.3"/>
             <line x1="25" y1="6" x2="25" y2="22" stroke="${c3}" stroke-width="2"/>
           </pattern>`;
+      } else if (cfg.pattern === 'confetti') {
+        defs += `
+          <pattern id="${uid}_pat" width="48" height="36" patternUnits="userSpaceOnUse">
+            <rect x="6" y="8" width="9" height="4" rx="2" transform="rotate(-25 10 10)" fill="${c2}"/>
+            <rect x="28" y="20" width="9" height="4" rx="2" transform="rotate(35 32 22)" fill="#ffffff" stroke="${c3}" stroke-width="0.8"/>
+            <circle cx="20" cy="24" r="2.8" fill="${c3}"/>
+            <circle cx="38" cy="10" r="2.5" fill="${c2}"/>
+          </pattern>`;
+      } else if (cfg.pattern === 'scales') {
+        defs += `
+          <pattern id="${uid}_pat" width="32" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0,12 Q8,24 16,12 Q24,24 32,12" fill="none" stroke="${c2}" stroke-width="1.8"/>
+            <path d="M-16,24 Q-8,12 0,24 Q8,12 16,24 Q24,12 32,24" fill="none" stroke="${c3}" stroke-width="1.4"/>
+          </pattern>`;
+      } else if (cfg.pattern === 'music_notes') {
+        defs += `
+          <pattern id="${uid}_pat" width="56" height="32" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="22" r="3.5" fill="${c2}" stroke="${c3}" stroke-width="1"/>
+            <path d="M15,22 V9 L23,12" fill="none" stroke="${c3}" stroke-width="1.8"/>
+            <circle cx="36" cy="20" r="3" fill="#ffffff" stroke="${c3}" stroke-width="1"/>
+            <circle cx="46" cy="18" r="3" fill="#ffffff" stroke="${c3}" stroke-width="1"/>
+            <path d="M39,20 V9 L49,7 V18" fill="none" stroke="${c3}" stroke-width="1.6"/>
+          </pattern>`;
+      } else if (cfg.pattern === 'sparkles_grid') {
+        defs += `
+          <pattern id="${uid}_pat" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M16,6 L18,14 L26,16 L18,18 L16,26 L14,18 L6,16 L14,14 Z" fill="#ffffff" stroke="${c3}" stroke-width="1"/>
+            <circle cx="4" cy="4" r="1.5" fill="${c2}"/>
+          </pattern>`;
       }
 
       // 2. Structure Layer
@@ -1168,11 +1301,162 @@
         layers += `
           <path d="${outerCloud} ${innerCloud}" fill="${c1}" fill-rule="evenodd" stroke="${c3}" stroke-width="2.5"/>
           <path d="${innerCloud}" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3"/>`;
+      } else if (cfg.structure === 'arch') {
+        const archR = Math.min(iw, ih) * 0.18;
+        const innerArch = `M ${ix},${iy + archR} Q ${ix},${iy} ${ix + iw * 0.5},${iy} Q ${ix + iw},${iy} ${ix + iw},${iy + archR} V ${iy + ih - ir} Q ${ix + iw},${iy + ih} ${ix + iw - ir},${iy + ih} H ${ix + ir} Q ${ix},${iy + ih} ${ix},${iy + ih - ir} Z`;
+        layers += `
+          <path d="${outerRect} ${innerArch}" fill="${c1}" fill-rule="evenodd" stroke="${c3}" stroke-width="3"/>
+          <path d="${innerArch}" fill="none" stroke="${c2}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'stitched') {
+        layers += `
+          <path d="${outerRect} ${innerRect}" fill="${c1}" fill-rule="evenodd" stroke="${c3}" stroke-width="2.5"/>
+          <rect x="${t * 0.5}" y="${t * 0.5}" width="${W - t}" height="${H - t}" rx="${Math.max(0, r - 4)}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 7"/>
+          <rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="${ir}" fill="none" stroke="${c3}" stroke-width="2"/>`;
+      } else if (cfg.structure === 'zigzag') {
+        const zz = 28;
+        let innerZ = `M ${ix},${iy}`;
+        const sx = Math.max(4, Math.round(iw / zz));
+        const dx = iw / sx;
+        for (let i = 0; i < sx; i++) {
+          innerZ += ` L ${ix + i * dx + dx / 2},${iy + 12} L ${ix + (i + 1) * dx},${iy}`;
+        }
+        const sy = Math.max(3, Math.round(ih / zz));
+        const dy = ih / sy;
+        for (let i = 0; i < sy; i++) {
+          innerZ += ` L ${ix + iw - 12},${iy + i * dy + dy / 2} L ${ix + iw},${iy + (i + 1) * dy}`;
+        }
+        for (let i = sx; i > 0; i--) {
+          innerZ += ` L ${ix + i * dx - dx / 2},${iy + ih - 12} L ${ix + (i - 1) * dx},${iy + ih}`;
+        }
+        for (let i = sy; i > 0; i--) {
+          innerZ += ` L ${ix + 12},${iy + i * dy - dy / 2} L ${ix},${iy + (i - 1) * dy}`;
+        }
+        innerZ += ' Z';
+        layers += `<path d="${outerRect} ${innerZ}" fill="${c1}" fill-rule="evenodd" stroke="${c3}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'split_bars') {
+        layers += `
+          <rect x="0" y="0" width="${W}" height="${t}" rx="${Math.min(r, t * 0.4)}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <rect x="0" y="${H - t}" width="${W}" height="${t}" rx="${Math.min(r, t * 0.4)}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <line x1="${t * 0.5}" y1="${t * 0.85}" x2="${W - t * 0.5}" y2="${t * 0.85}" stroke="${c2}" stroke-width="2"/>
+          <line x1="${t * 0.5}" y1="${H - t * 0.85}" x2="${W - t * 0.5}" y2="${H - t * 0.85}" stroke="${c2}" stroke-width="2"/>`;
+      } else if (cfg.structure === 'side_bars') {
+        layers += `
+          <rect x="0" y="0" width="${t}" height="${H}" rx="${Math.min(r, t * 0.4)}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <rect x="${W - t}" y="0" width="${t}" height="${H}" rx="${Math.min(r, t * 0.4)}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <line x1="${t * 0.85}" y1="${t * 0.5}" x2="${t * 0.85}" y2="${H - t * 0.5}" stroke="${c2}" stroke-width="2"/>
+          <line x1="${W - t * 0.85}" y1="${t * 0.5}" x2="${W - t * 0.85}" y2="${H - t * 0.5}" stroke="${c2}" stroke-width="2"/>`;
+      } else if (cfg.structure === 'side_scallop') {
+        const sc = 36;
+        const stepsY = Math.max(4, Math.round(H / sc));
+        const dy = H / stepsY;
+        let leftPath = `M 0,0 H ${t}`;
+        let rightPath = `M ${W},0 H ${W - t}`;
+        for (let i = 0; i < stepsY; i++) {
+          leftPath += ` Q ${t + 14},${i * dy + dy / 2} ${t},${(i + 1) * dy}`;
+          rightPath += ` Q ${W - t - 14},${i * dy + dy / 2} ${W - t},${(i + 1) * dy}`;
+        }
+        leftPath += ` H 0 Z`;
+        rightPath += ` H ${W} Z`;
+        layers += `
+          <path d="${leftPath}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <path d="${rightPath}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'side_wave') {
+        const leftWave = `M 0,0 H ${t * 1.15} Q ${t * 0.55},${H * 0.25} ${t * 1.15},${H * 0.5} T ${t * 0.95},${H} H 0 Z`;
+        const rightWave = `M ${W},0 H ${W - t * 1.15} Q ${W - t * 0.55},${H * 0.25} ${W - t * 1.15},${H * 0.5} T ${W - t * 0.95},${H} H ${W} Z`;
+        layers += `
+          <path d="${leftWave}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <path d="${rightWave}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <line x1="${t * 0.3}" y1="${t * 0.3}" x2="${t * 0.3}" y2="${H - t * 0.3}" stroke="${c2}" stroke-width="2.5"/>
+          <line x1="${W - t * 0.3}" y1="${t * 0.3}" x2="${W - t * 0.3}" y2="${H - t * 0.3}" stroke="${c2}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'side_chamfer') {
+        const ch = Math.max(20, t * 0.9);
+        const leftCham = `M 0,0 H ${t * 1.25} L ${t * 0.85},${ch} V ${H * 0.35} L ${t * 1.2},${H * 0.42} V ${H * 0.58} L ${t * 0.85},${H * 0.65} V ${H - ch} L ${t * 1.25},${H} H 0 Z`;
+        const rightCham = `M ${W},0 H ${W - t * 1.25} L ${W - t * 0.85},${ch} V ${H * 0.35} L ${W - t * 1.2},${H * 0.42} V ${H * 0.58} L ${W - t * 0.85},${H * 0.65} V ${H - ch} L ${W - t * 1.25},${H} H ${W} Z`;
+        layers += `
+          <path d="${leftCham}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <path d="${rightCham}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <line x1="${t * 0.5}" y1="${ch}" x2="${t * 0.5}" y2="${H - ch}" stroke="${c2}" stroke-width="2.5"/>
+          <line x1="${W - t * 0.5}" y1="${ch}" x2="${W - t * 0.5}" y2="${H - ch}" stroke="${c2}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'side_curtain') {
+        const leftCurtain = `M 0,0 H ${t * 1.6} Q ${t * 1.4},${H * 0.32} ${t * 0.75},${H * 0.52} Q ${t * 1.35},${H * 0.72} ${t * 1.15},${H} H 0 Z`;
+        const rightCurtain = `M ${W},0 H ${W - t * 1.6} Q ${W - t * 1.4},${H * 0.32} ${W - t * 0.75},${H * 0.52} Q ${W - t * 1.35},${H * 0.72} ${W - t * 1.15},${H} H ${W} Z`;
+        layers += `
+          <path d="${leftCurtain}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <path d="${rightCurtain}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <ellipse cx="${t * 0.75}" cy="${H * 0.52}" rx="${Math.max(8, t * 0.25)}" ry="10" fill="${c2}" stroke="${c3}" stroke-width="2"/>
+          <ellipse cx="${W - t * 0.75}" cy="${H * 0.52}" rx="${Math.max(8, t * 0.25)}" ry="10" fill="${c2}" stroke="${c3}" stroke-width="2"/>`;
+      } else if (cfg.structure === 'side_neon') {
+        defs += `
+          <filter id="${uid}_sglow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="${W + 120}" height="${H + 120}">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>`;
+        const sw = Math.max(10, t * 0.48);
+        const coreSw = Math.max(3, sw * 0.28);
+        const lx = t * 0.5;
+        const rx = W - t * 0.5;
+        const y1 = t * 0.3;
+        const y2 = H - t * 0.3;
+        layers += `
+          <line x1="${lx}" y1="${y1}" x2="${lx}" y2="${y2}" stroke="${c2}" stroke-opacity="0.55" stroke-width="${sw * 1.45}" stroke-linecap="round" filter="url(#${uid}_sglow)"/>
+          <line x1="${rx}" y1="${y1}" x2="${rx}" y2="${y2}" stroke="${c2}" stroke-opacity="0.55" stroke-width="${sw * 1.45}" stroke-linecap="round" filter="url(#${uid}_sglow)"/>
+          <line x1="${lx}" y1="${y1}" x2="${lx}" y2="${y2}" stroke="${c1}" stroke-width="${sw}" stroke-linecap="round" filter="url(#${uid}_sglow)"/>
+          <line x1="${rx}" y1="${y1}" x2="${rx}" y2="${y2}" stroke="${c1}" stroke-width="${sw}" stroke-linecap="round" filter="url(#${uid}_sglow)"/>
+          <line x1="${lx}" y1="${y1}" x2="${lx}" y2="${y2}" stroke="#ffffff" stroke-opacity="0.9" stroke-width="${coreSw}" stroke-linecap="round"/>
+          <line x1="${rx}" y1="${y1}" x2="${rx}" y2="${y2}" stroke="#ffffff" stroke-opacity="0.9" stroke-width="${coreSw}" stroke-linecap="round"/>`;
+      } else if (cfg.structure === 'side_pixel') {
+        layers += `
+          <rect x="0" y="0" width="${t}" height="${H}" fill="${c1}" stroke="${c3}" stroke-width="4"/>
+          <rect x="${W - t}" y="0" width="${t}" height="${H}" fill="${c1}" stroke="${c3}" stroke-width="4"/>
+          <line x1="${t * 0.35}" y1="8" x2="${t * 0.35}" y2="${H - 8}" stroke="${c2}" stroke-width="4" stroke-dasharray="12 6"/>
+          <line x1="${W - t * 0.35}" y1="8" x2="${W - t * 0.35}" y2="${H - 8}" stroke="${c2}" stroke-width="4" stroke-dasharray="12 6"/>`;
+      } else if (cfg.structure === 'side_zigzag') {
+        const zz = 28;
+        const stepsY = Math.max(4, Math.round(H / zz));
+        const dy = H / stepsY;
+        let leftZ = `M 0,0 H ${t}`;
+        let rightZ = `M ${W},0 H ${W - t}`;
+        for (let i = 0; i < stepsY; i++) {
+          leftZ += ` L ${t + 12},${i * dy + dy / 2} L ${t},${(i + 1) * dy}`;
+          rightZ += ` L ${W - t - 12},${i * dy + dy / 2} L ${W - t},${(i + 1) * dy}`;
+        }
+        leftZ += ` H 0 Z`;
+        rightZ += ` H ${W} Z`;
+        layers += `
+          <path d="${leftZ}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <path d="${rightZ}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'side_cloud') {
+        const cl = 52;
+        const stepsY = Math.max(4, Math.round(H / cl));
+        const dy = H / stepsY;
+        let leftC = `M 0,0 H ${t}`;
+        let rightC = `M ${W},0 H ${W - t}`;
+        for (let i = 0; i < stepsY; i++) {
+          leftC += ` Q ${t + 20},${i * dy + dy / 2} ${t},${(i + 1) * dy}`;
+          rightC += ` Q ${W - t - 20},${i * dy + dy / 2} ${W - t},${(i + 1) * dy}`;
+        }
+        leftC += ` H 0 Z`;
+        rightC += ` H ${W} Z`;
+        layers += `
+          <path d="${leftC}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>
+          <path d="${rightC}" fill="${c1}" stroke="${c3}" stroke-width="2.5"/>`;
+      } else if (cfg.structure === 'side_double') {
+        layers += `
+          <line x1="${t * 0.28}" y1="0" x2="${t * 0.28}" y2="${H}" stroke="${c1}" stroke-width="${Math.max(4, t * 0.3)}"/>
+          <line x1="${t * 0.78}" y1="0" x2="${t * 0.78}" y2="${H}" stroke="${c2}" stroke-width="3"/>
+          <line x1="${W - t * 0.28}" y1="0" x2="${W - t * 0.28}" y2="${H}" stroke="${c1}" stroke-width="${Math.max(4, t * 0.3)}"/>
+          <line x1="${W - t * 0.78}" y1="0" x2="${W - t * 0.78}" y2="${H}" stroke="${c2}" stroke-width="3"/>`;
       }
 
       // Overlay pattern if active
       if (cfg.pattern !== 'none') {
-        layers += `<path d="${outerRect} ${innerRect}" fill="url(#${uid}_pat)" fill-rule="evenodd" opacity="0.85"/>`;
+        let patPath = `${outerRect} ${innerRect}`;
+        if (cfg.structure === 'split_bars') {
+          patPath = `M 0,0 H ${W} V ${t} H 0 Z M 0,${H - t} H ${W} V ${H} H 0 Z`;
+        } else if (cfg.structure.startsWith('side_')) {
+          patPath = `M 0,0 H ${t} V ${H} H 0 Z M ${W - t},0 H ${W} V ${H} H ${W - t} Z`;
+        }
+        layers += `<path d="${patPath}" fill="url(#${uid}_pat)" fill-rule="evenodd" opacity="0.85"/>`;
       }
 
       // 3. Corner Accents
@@ -1305,6 +1589,43 @@
             <path d="M8,8 L32,8 L18,18 L8,32 Z" fill="${c1}" stroke="${c3}" stroke-width="1.5"/>
           </g>`;
         layers += cl(t * 0.25, t * 0.25, 1, 1) + cl(W - t * 0.25, t * 0.25, -1, 1) + cl(t * 0.25, H - t * 0.25, 1, -1) + cl(W - t * 0.25, H - t * 0.25, -1, -1);
+      } else if (cfg.corners === 'cherries') {
+        const ch = (cx, cy) => `
+          <g transform="translate(${cx},${cy})">
+            <path d="M-6,6 Q0,-12 8,-14 Q4,-4 8,6" fill="none" stroke="${c3}" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="10" cy="-12" rx="6" ry="3" transform="rotate(-25 10 -12)" fill="${c2}" stroke="${c3}" stroke-width="1.2"/>
+            <circle cx="-6" cy="7" r="7" fill="#ef4444" stroke="${c3}" stroke-width="1.8"/>
+            <circle cx="8" cy="8" r="7" fill="#ef4444" stroke="${c3}" stroke-width="1.8"/>
+            <circle cx="-8" cy="5" r="2" fill="#ffffff" opacity="0.8"/>
+            <circle cx="6" cy="6" r="2" fill="#ffffff" opacity="0.8"/>
+          </g>`;
+        layers += ch(t * 0.85, t * 0.85) + ch(W - t * 0.85, t * 0.85) + ch(t * 0.85, H - t * 0.85) + ch(W - t * 0.85, H - t * 0.85);
+      } else if (cfg.corners === 'feathers') {
+        const ft = (cx, cy, rot) => `
+          <g transform="translate(${cx},${cy}) rotate(${rot})">
+            <path d="M-20,6 Q-6,-14 18,-8 Q4,8 -20,6 Z" fill="#ffffff" stroke="${c3}" stroke-width="1.8"/>
+            <path d="M-12,12 Q2,-4 22,2 Q8,14 -12,12 Z" fill="${c2}" stroke="${c3}" stroke-width="1.6"/>
+          </g>`;
+        layers += ft(t * 0.85, t * 0.85, -35) + ft(W - t * 0.85, t * 0.85, 35) + ft(t * 0.85, H - t * 0.85, -145) + ft(W - t * 0.85, H - t * 0.85, 145);
+      } else if (cfg.corners === 'gems') {
+        const gm = (cx, cy) => `
+          <g transform="translate(${cx},${cy})">
+            <polygon points="0,-16 12,0 0,16 -12,0" fill="${c2}" stroke="${c3}" stroke-width="2"/>
+            <polygon points="0,-8 6,0 0,8 -6,0" fill="#ffffff" opacity="0.7"/>
+            <polygon points="-16,2 -11,-5 -6,2 -11,9" fill="${c1}" stroke="${c3}" stroke-width="1.4"/>
+            <polygon points="16,2 11,-5 6,2 11,9" fill="${c1}" stroke="${c3}" stroke-width="1.4"/>
+          </g>`;
+        layers += gm(t * 0.8, t * 0.8) + gm(W - t * 0.8, t * 0.8) + gm(t * 0.8, H - t * 0.8) + gm(W - t * 0.8, H - t * 0.8);
+      } else if (cfg.corners === 'paws') {
+        const pw = (cx, cy, rot) => `
+          <g transform="translate(${cx},${cy}) rotate(${rot})">
+            <ellipse cx="0" cy="5" rx="9" ry="7" fill="${c2}" stroke="${c3}" stroke-width="1.8"/>
+            <circle cx="-10" cy="-5" r="3.5" fill="${c2}" stroke="${c3}" stroke-width="1.4"/>
+            <circle cx="-3.5" cy="-9" r="3.5" fill="${c2}" stroke="${c3}" stroke-width="1.4"/>
+            <circle cx="3.5" cy="-9" r="3.5" fill="${c2}" stroke="${c3}" stroke-width="1.4"/>
+            <circle cx="10" cy="-5" r="3.5" fill="${c2}" stroke="${c3}" stroke-width="1.4"/>
+          </g>`;
+        layers += pw(t * 0.85, t * 0.85, -30) + pw(W - t * 0.85, t * 0.85, 30) + pw(t * 0.85, H - t * 0.85, -150) + pw(W - t * 0.85, H - t * 0.85, 150);
       }
 
       // 4. Center Edge Emblem
@@ -1395,6 +1716,33 @@
           <path d="M0,-18 L4,-6 L16,-10 L7,0 L16,10 L4,6 L0,18 L-4,6 L-16,10 L-7,0 L-16,-10 L-4,-6 Z" fill="#ffffff" stroke="${c3}" stroke-width="1.8" stroke-linejoin="round"/>
           <circle cx="0" cy="0" r="6" fill="${c2}" stroke="${c3}" stroke-width="1.6"/>`;
         layers += drawEmblemAt(W / 2, t * 0.55, sb) + drawEmblemAt(W / 2, H - t * 0.55, sb);
+      } else if (cfg.emblem === 'halo') {
+        const hl = `
+          <path d="M-34,2 Q-20,-14 -8,2 Q-20,10 -34,2 Z" fill="#ffffff" stroke="${c3}" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M34,2 Q20,-14 8,2 Q20,10 34,2 Z" fill="#ffffff" stroke="${c3}" stroke-width="1.8" stroke-linejoin="round"/>
+          <ellipse cx="0" cy="-6" rx="14" ry="5" fill="none" stroke="${c2}" stroke-width="3.5"/>
+          <ellipse cx="0" cy="-6" rx="14" ry="5" fill="none" stroke="${c3}" stroke-width="1.2"/>`;
+        layers += drawEmblemAt(W / 2, t * 0.55, hl) + drawEmblemAt(W / 2, H - t * 0.55, hl);
+      } else if (cfg.emblem === 'paw_crest') {
+        const pc = `
+          <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="${c3}" stroke-width="2"/>
+          <ellipse cx="0" cy="4" rx="6" ry="4.5" fill="${c2}" stroke="${c3}" stroke-width="1.2"/>
+          <circle cx="-6" cy="-3" r="2.2" fill="${c2}" stroke="${c3}" stroke-width="1"/>
+          <circle cx="-2" cy="-6" r="2.2" fill="${c2}" stroke="${c3}" stroke-width="1"/>
+          <circle cx="2" cy="-6" r="2.2" fill="${c2}" stroke="${c3}" stroke-width="1"/>
+          <circle cx="6" cy="-3" r="2.2" fill="${c2}" stroke="${c3}" stroke-width="1"/>`;
+        layers += drawEmblemAt(W / 2, t * 0.55, pc) + drawEmblemAt(W / 2, H - t * 0.55, pc);
+      } else if (cfg.emblem === 'star_badge') {
+        const st = `
+          <path d="M0,-16 L4,-5 L16,-5 L6,2 L10,14 L0,7 L-10,14 L-6,2 L-16,-5 L-4,-5 Z" fill="${c2}" stroke="${c3}" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="0" cy="0" r="3" fill="#ffffff"/>`;
+        layers += drawEmblemAt(W / 2, t * 0.55, st) + drawEmblemAt(W / 2, H - t * 0.55, st);
+      } else if (cfg.emblem === 'lotus') {
+        const lt = `
+          <path d="M0,10 Q-18,6 -16,-6 Q-6,-2 0,10 Z" fill="${c2}" stroke="${c3}" stroke-width="1.6"/>
+          <path d="M0,10 Q18,6 16,-6 Q6,-2 0,10 Z" fill="${c2}" stroke="${c3}" stroke-width="1.6"/>
+          <path d="M0,12 Q-10,-4 0,-15 Q10,-4 0,12 Z" fill="#ffffff" stroke="${c3}" stroke-width="1.8"/>`;
+        layers += drawEmblemAt(W / 2, t * 0.55, lt) + drawEmblemAt(W / 2, H - t * 0.55, lt);
       }
 
       const attrs = isThumb ? 'preserveAspectRatio="xMidYMid meet"' : `width="${fullW}" height="${fullH}"`;
